@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f9f6f1;
+  --foreground: #2d362e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-brand-cream: #f9f6f1;
+  --color-brand-white: #ffffff;
+  --color-brand-pink: #f5e6e8;
+  --color-brand-green: #2d362e;
+  --font-sans: var(--font-dm-sans);
+  --font-serif: var(--font-cormorant);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), system-ui, sans-serif;
+}
+
+.font-serif {
+  font-family: var(--font-serif), Georgia, "Times New Roman", serif;
+}
