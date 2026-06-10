@@ -23,7 +23,7 @@ export function Footer() {
           >
             @{site.instagram}
           </a>
-          <Link href="/contact" className="hover:text-brand-green">
+          <Link href="/refund-policy" className="hover:text-brand-green">
             Refund & cancellation policy
           </Link>
         </div>
