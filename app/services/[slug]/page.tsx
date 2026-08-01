@@ -61,20 +61,21 @@ export default async function ServicePage({ params }: Props) {
 
       <div className="mt-10 space-y-6">
         <p className="text-lg leading-relaxed text-brand-green/85">
-          {formatTextWithLinks(service.description, service.links).map((part, index) =>
-            typeof part === "string" ? (
-              <span key={index}>{part}</span>
-            ) : (
-              <a
-                key={part.href}
-                href={part.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="underline decoration-brand-green/30 underline-offset-4 hover:decoration-brand-green"
-              >
-                {part.text}
-              </a>
-            ),
+          {formatTextWithLinks(service.description, service.links).map(
+            (part, index) =>
+              typeof part === "string" ? (
+                <span key={index}>{part}</span>
+              ) : (
+                <a
+                  key={part.href}
+                  href={part.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline decoration-brand-green/30 underline-offset-4 hover:decoration-brand-green"
+                >
+                  {part.text}
+                </a>
+              ),
           )}
         </p>
         {service.additionalDescription ? (
@@ -84,14 +85,20 @@ export default async function ServicePage({ params }: Props) {
         ) : null}
 
         <div>
-          <h2 className="font-serif text-2xl text-brand-green">What&apos;s included</h2>
+          <h2 className="font-serif text-2xl text-brand-green">
+            What&apos;s included
+          </h2>
           {service.sections ? (
             <div className="mt-6 space-y-8">
               {service.sections.map((section) => (
                 <div key={section.title}>
-                  <h3 className="font-serif text-xl text-brand-green">{section.title}</h3>
+                  <h3 className="font-serif text-xl text-brand-green">
+                    {section.title}
+                  </h3>
                   {section.subtitle ? (
-                    <p className="mt-2 text-brand-green/75">{section.subtitle}</p>
+                    <p className="mt-2 text-brand-green/75">
+                      {section.subtitle}
+                    </p>
                   ) : null}
                   <ul className="mt-4 space-y-3">
                     {section.items.map((item) => (
@@ -129,8 +136,16 @@ export default async function ServicePage({ params }: Props) {
 
       <div className="mt-12 overflow-hidden rounded-3xl border border-brand-green/10 bg-brand-white p-8">
         <Image
-          src="/logo.png"
-          alt="By The Bride Co."
+          src={
+            service.slug === "better-together"
+              ? "/better-together.png"
+              : "/logo.png"
+          }
+          alt={
+            service.slug === "better-together"
+              ? "Better Together Package"
+              : "By The Bride Co."
+          }
           width={480}
           height={480}
           className="mx-auto h-auto w-full max-w-xs"
