@@ -5,7 +5,13 @@ export type Service = {
   emoji: string;
   tagline: string;
   description: string;
+  additionalDescription?: string;
   includes: string[];
+  sections?: {
+    title: string;
+    subtitle?: string;
+    items: string[];
+  }[];
   note?: string;
 };
 
@@ -65,18 +71,54 @@ export const services: Service[] = [
     note: "This package does not include day-of wedding coordination.",
   },
   {
-    slug: "custom-support",
-    name: "Custom Support",
-    price: "Personalized",
-    emoji: "✨",
-    tagline: "Services tailored to your unique planning needs.",
+    slug: "better-together",
+    name: "Better Together Package",
+    price: "Prices vary",
+    emoji: "⭐",
+    tagline:
+      "Planning support and wedding day coordination, together in one seamless package.",
     description:
-      "Every wedding is different. If our packages don't fit exactly what you're looking for, we can personalize support based on your timeline, priorities, and planning style.",
+      "By The Bride Co. and Memento Coordinating have partnered to create a seamless wedding experience from the planning along the way, all the way through your wedding day. Together, we combine personalized bridal support with expert wedding coordination, so every detail is thoughtfully managed.",
+    additionalDescription:
+      "Not every couple has the means for a comprehensive wedding planner, but every couple deserves the same support and guidance along the way. With the Better Together Package, you can confidently offload the wedding preparation to professionals, without breaking the bank.",
+    includes: [],
+    sections: [
+      {
+        title: "Plan",
+        subtitle: "Expert guidance and organization from the very beginning.",
+        items: [
+          "Planning meetings",
+          "Custom timelines",
+          "Vendor support",
+          "Wedding planning resources",
+        ],
+      },
+      {
+        title: "Coordinate",
+        subtitle: "A seamless wedding day managed behind the scenes.",
+        items: [
+          "Wedding day coordination",
+          "Vendor management",
+          "Timeline execution",
+          "Ceremony & reception oversight",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "wedding-planning-power-hour",
+    name: "Wedding Planning Power Hour",
+    price: "$95",
+    emoji: "✨",
+    tagline:
+      "One hour of personalized guidance for any stage of your planning journey.",
+    description:
+      "Need advice but aren't sure where to start? Schedule a one hour one on one consultation to ask any wedding related questions. Whether you're just getting engaged or putting the finishing touches on your big day, you'll leave with personalized guidance, practical advice, and confidence to keep planning.",
     includes: [
-      "Flexible scope based on your needs",
-      "Mix and match planning tasks",
-      "Consultation-based planning",
-      "Personalized support timeline",
+      "60-minute virtual or in person consultation",
+      "Ask unlimited wedding planning questions",
+      "Personalized recommendations and guidance",
+      "Follow up resource email with key takeaways",
     ],
   },
 ];
