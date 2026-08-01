@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { formatTextWithLinks } from "@/lib/format-text-with-links";
 import { getService, services } from "@/lib/services";
 import { site } from "@/lib/site";
 
@@ -60,7 +61,21 @@ export default async function ServicePage({ params }: Props) {
 
       <div className="mt-10 space-y-6">
         <p className="text-lg leading-relaxed text-brand-green/85">
-          {service.description}
+          {formatTextWithLinks(service.description, service.links).map((part, index) =>
+            typeof part === "string" ? (
+              <span key={index}>{part}</span>
+            ) : (
+              <a
+                key={part.href}
+                href={part.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline decoration-brand-green/30 underline-offset-4 hover:decoration-brand-green"
+              >
+                {part.text}
+              </a>
+            ),
+          )}
         </p>
         {service.additionalDescription ? (
           <p className="text-lg leading-relaxed text-brand-green/85">

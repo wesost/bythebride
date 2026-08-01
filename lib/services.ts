@@ -12,6 +12,10 @@ export type Service = {
     subtitle?: string;
     items: string[];
   }[];
+  links?: {
+    text: string;
+    href: string;
+  }[];
   note?: string;
 };
 
@@ -39,7 +43,8 @@ export const services: Service[] = [
     name: "Bridal Support Package",
     price: "$850",
     emoji: "🤍",
-    tagline: "Ongoing guidance and hands-on help throughout your planning season.",
+    tagline:
+      "Ongoing guidance and hands-on help throughout your planning season.",
     description:
       "For couples who want a trusted partner in their corner. This package combines planning consultations, email support, and practical assistance so you can stay organized, confident, and focused on enjoying the journey.",
     includes: [
@@ -79,6 +84,12 @@ export const services: Service[] = [
       "Planning support and wedding day coordination, together in one seamless package.",
     description:
       "By The Bride Co. and Memento Coordinating have partnered to create a seamless wedding experience from the planning along the way, all the way through your wedding day. Together, we combine personalized bridal support with expert wedding coordination, so every detail is thoughtfully managed.",
+    links: [
+      {
+        text: "Memento Coordinating",
+        href: "https://www.mementocoordinating.com/",
+      },
+    ],
     additionalDescription:
       "Not every couple has the means for a comprehensive wedding planner, but every couple deserves the same support and guidance along the way. With the Better Together Package, you can confidently offload the wedding preparation to professionals, without breaking the bank.",
     includes: [],
