@@ -62,19 +62,47 @@ export default async function ServicePage({ params }: Props) {
         <p className="text-lg leading-relaxed text-brand-green/85">
           {service.description}
         </p>
+        {service.additionalDescription ? (
+          <p className="text-lg leading-relaxed text-brand-green/85">
+            {service.additionalDescription}
+          </p>
+        ) : null}
 
         <div>
           <h2 className="font-serif text-2xl text-brand-green">What&apos;s included</h2>
-          <ul className="mt-4 space-y-3">
-            {service.includes.map((item) => (
-              <li
-                key={item}
-                className="flex gap-3 text-brand-green/80 before:mt-2 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-brand-green/40"
-              >
-                {item}
-              </li>
-            ))}
-          </ul>
+          {service.sections ? (
+            <div className="mt-6 space-y-8">
+              {service.sections.map((section) => (
+                <div key={section.title}>
+                  <h3 className="font-serif text-xl text-brand-green">{section.title}</h3>
+                  {section.subtitle ? (
+                    <p className="mt-2 text-brand-green/75">{section.subtitle}</p>
+                  ) : null}
+                  <ul className="mt-4 space-y-3">
+                    {section.items.map((item) => (
+                      <li
+                        key={item}
+                        className="flex gap-3 text-brand-green/80 before:mt-2 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-brand-green/40"
+                      >
+                        {item}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {service.includes.map((item) => (
+                <li
+                  key={item}
+                  className="flex gap-3 text-brand-green/80 before:mt-2 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-brand-green/40"
+                >
+                  {item}
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
 
         {service.note ? (
