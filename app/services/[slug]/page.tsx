@@ -138,7 +138,7 @@ export default async function ServicePage({ params }: Props) {
         <Image
           src={
             service.slug === "better-together"
-              ? "/better-together.png"
+              ? "/better-together.PNG"
               : "/logo.png"
           }
           alt={
