@@ -100,16 +100,49 @@ export default async function ServicePage({ params }: Props) {
                       {section.subtitle}
                     </p>
                   ) : null}
-                  <ul className="mt-4 space-y-3">
-                    {section.items.map((item) => (
-                      <li
-                        key={item}
-                        className="flex gap-3 text-brand-green/80 before:mt-2 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-brand-green/40"
-                      >
-                        {item}
-                      </li>
-                    ))}
-                  </ul>
+                  {section.groups ? (
+                    <div className="mt-5 space-y-6">
+                      {section.groups.map((group) => (
+                        <div key={`${section.title}-${group.title}`}>
+                          <h4 className="font-medium text-brand-green">
+                            {group.href ? (
+                              <a
+                                href={group.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="underline decoration-brand-green/30 underline-offset-4 hover:decoration-brand-green"
+                              >
+                                {group.title}
+                              </a>
+                            ) : (
+                              group.title
+                            )}
+                          </h4>
+                          <ul className="mt-3 space-y-3">
+                            {group.items.map((item) => (
+                              <li
+                                key={item}
+                                className="flex gap-3 text-brand-green/80 before:mt-2 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-brand-green/40"
+                              >
+                                {item}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                      ))}
+                    </div>
+                  ) : (
+                    <ul className="mt-4 space-y-3">
+                      {section.items?.map((item) => (
+                        <li
+                          key={item}
+                          className="flex gap-3 text-brand-green/80 before:mt-2 before:h-1.5 before:w-1.5 before:shrink-0 before:rounded-full before:bg-brand-green/40"
+                        >
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                 </div>
               ))}
             </div>

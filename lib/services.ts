@@ -10,7 +10,12 @@ export type Service = {
   sections?: {
     title: string;
     subtitle?: string;
-    items: string[];
+    items?: string[];
+    groups?: {
+      title: string;
+      href?: string;
+      items: string[];
+    }[];
   }[];
   links?: {
     text: string;
@@ -73,7 +78,7 @@ export const services: Service[] = [
       "Emergency planning guidance",
       "Support during the final month before the wedding",
     ],
-    note: "This package does not include day-of wedding coordination.",
+    note: "This package does not include day of wedding planner.",
   },
   {
     slug: "better-together",
@@ -95,23 +100,52 @@ export const services: Service[] = [
     includes: [],
     sections: [
       {
-        title: "Plan",
-        subtitle: "Expert guidance and organization from the very beginning.",
-        items: [
-          "Planning meetings",
-          "Custom timelines",
-          "Vendor support",
-          "Wedding planning resources",
+        title: "Before the Wedding",
+        groups: [
+          {
+            title: "Memento Coordinating",
+            href: "https://www.mementocoordinating.com/",
+            items: [
+              "Complimentary consultation",
+              "Logistics meetings",
+              "Wedding timeline creation",
+              "Venue walkthrough",
+              "Ceremony rehearsal",
+            ],
+          },
+          {
+            title: "By The Bride Co.",
+            items: [
+              "Complimentary consultation",
+              "Planning meetings",
+              "Personalized planning checklist",
+              "Budget guidance",
+              "Vendor recommendations",
+              "Personalized tasks (depending on package purchased)",
+              "Vendor confirmations",
+              "Final walkthrough — a week before",
+            ],
+          },
         ],
       },
       {
-        title: "Coordinate",
-        subtitle: "A seamless wedding day managed behind the scenes.",
-        items: [
-          "Wedding day coordination",
-          "Vendor management",
-          "Timeline execution",
-          "Ceremony & reception oversight",
+        title: "Wedding Day",
+        groups: [
+          {
+            title: "Memento Coordinating",
+            href: "https://www.mementocoordinating.com/",
+            items: [
+              "Point of contact for all parties",
+              "Vendor management",
+              "Timeline facilitation",
+              "Ceremony coordination",
+              "Reception management",
+              "Setup oversight",
+              "Teardown oversight",
+              "Vendor gratuity distribution",
+              "Emergency kit access",
+            ],
+          },
         ],
       },
     ],
