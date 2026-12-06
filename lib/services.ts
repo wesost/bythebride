@@ -84,7 +84,7 @@ export const services: Service[] = [
     slug: "better-together",
     name: "Better Together Package",
     price: "Prices vary",
-    emoji: "⭐",
+    emoji: "🌸",
     tagline:
       "Planning support and wedding day coordination, together in one seamless package.",
     description:
